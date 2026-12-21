@@ -16,3 +16,5 @@ Use Node 24 and npm. Run `npm ci`, then `npm run dev` and visit the URL Vite pri
 ## Free GitHub Pages deployment
 
 In [Pages settings](https://github.com/madushanHM/madushanHM.github.io/settings/pages), choose **GitHub Actions** under Build and deployment → Source. Push to main or run **Portfolio** manually under Actions. The workflow installs locked dependencies, tests the build and deploys dist. Check the deployment URL in the workflow summary. This is a user site, so Vite uses the domain root. No custom domain, paid hosting or additional secrets are needed.
+
+Keep Pages set to GitHub Actions. Publishing the main branch directly serves uncompiled JSX and can overwrite the working Vite deployment. The Portfolio workflow checks the live HTML against dist/index.html after publishing.
