@@ -7,9 +7,6 @@ import {
   Download,
   Menu,
   X,
-  Wallet,
-  ListChecks,
-  CodeXml,
   Mail,
 } from "lucide-react";
 import "@fontsource-variable/inter/index.css";
@@ -17,33 +14,58 @@ import "./style.css";
 
 const github = "https://github.com/madushanHM";
 const email = "hirushamadushan.dev@gmail.com";
+const skills = {
+  "Web development": ["HTML", "CSS", "JavaScript", "React"],
+  Programming: ["Python", "Java", "Tkinter"],
+  Data: ["SQL", "NumPy"],
+  "Developer tools": ["Git", "GitHub", "Vite"],
+};
 const projects = [
-  [
-    Wallet,
-    "ClearSpend",
-    "Track income and expenses, set a monthly budget and compare six months of spending in the browser.",
-    "JavaScript · HTML · CSS",
-    "clearspend-expense-tracker",
-  ],
-  [
-    ListChecks,
-    "Desktop To-Do List",
-    "Add and remove tasks in a desktop window. Saved tasks carry over between sessions. Includes Windows installer tooling.",
-    "Python · Tkinter",
-    "todol_ist",
-  ],
-  [
-    CodeXml,
-    "Frontend Labs",
-    "A collection of standalone exercises in page layout and form design, including a café menu, an event flyer and a job application.",
-    "HTML · CSS",
-    "frontend-learning-journey",
-  ],
+  {
+    name: "ClearSpend",
+    path: "clearspend-expense-tracker",
+    image: "spend",
+    alt: "Expense dashboard showing sample spending by category",
+    description:
+      "Track expenses, set a monthly budget and compare six months of spending. Data stays in the browser.",
+    stack: "JavaScript · HTML · CSS",
+    demo: "https://madushanhm.github.io/clearspend-expense-tracker/",
+  },
+  {
+    name: "Bus Reservation System",
+    path: "Bus_reservation_system",
+    image: "bus",
+    alt: "Console output showing a cancelled booking and a rejected duplicate seat",
+    description:
+      "A Java console demo uses a custom hash table to find bookings by ID and a hash set to reject duplicate seats. Cancelling a booking releases the seat.",
+    stack: "Java · Data structures",
+  },
+  {
+    name: "Desktop To-Do List",
+    path: "todol_ist",
+    image: "tasks",
+    alt: "Tkinter window with add and delete controls and sample tasks",
+    description:
+      "Add and delete tasks in a desktop window. The app saves the list to a JSON file and reloads it on startup.",
+    stack: "Python · Tkinter",
+  },
+  {
+    name: "Frontend Labs",
+    path: "frontend-learning-journey",
+    image: "labs",
+    alt: "Café menu exercise with coffee items and prices",
+    description:
+      "A collection of HTML and CSS exercises covering layout and form design, including a café menu, an event flyer and a job application.",
+    stack: "HTML · CSS",
+  },
 ];
 const sections = ["Home", "About", "Skills", "Projects", "Education", "CV"];
 function App() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  useEffect(() => {
+    if (open) document.querySelector("#nav a").focus();
+  }, [open]);
   useEffect(() => {
     function update() {
       const current = Array.from(document.querySelectorAll("section"))
@@ -62,7 +84,10 @@ function App() {
       </a>
       <header
         onKeyDown={(e) => {
-          if (e.key === "Escape") setOpen(false);
+          if (e.key === "Escape" && open) {
+            setOpen(false);
+            document.querySelector("[aria-controls=nav]").focus();
+          }
         }}
       >
         <div
@@ -127,7 +152,15 @@ function App() {
             </div>
           </div>
           <div className="art" aria-hidden="true">
-            <img src="./knot.webp" alt="" width="1400" height="1400" />
+            <img
+              fetchPriority="high"
+              srcSet="/knot-small.webp 720w, /knot.webp 1400w"
+              sizes="(max-width:790px) min(90vw,430px), 47vw"
+              src="./knot.webp"
+              alt=""
+              width="1400"
+              height="1400"
+            />
           </div>
           <a className="scroll" href="#about">
             <ArrowDown /> Scroll to explore
@@ -135,36 +168,73 @@ function App() {
         </section>
         <section id="about">
           <h2>About me</h2>
-          <p>
-            I’m Hirusha, a Software Engineering undergraduate at SLTC in Sri
-            Lanka. I build web apps and Python desktop tools. I’m looking for a
-            software engineering internship where I can work alongside other
-            developers and learn how teams build and maintain software.
-          </p>
+          <div>
+            <p>
+              I’m studying Software Engineering at SLTC in Sri Lanka. I like
+              building tools that keep everyday information useful, from a
+              desktop task list that reopens where you left off to ClearSpend’s
+              six-month view of spending.
+            </p>
+            <p>
+              I’m looking for a software engineering internship where I can
+              contribute to web applications, write tests and learn from code
+              reviews.
+            </p>
+          </div>
         </section>
         <section id="skills">
           <h2>Technical skills</h2>
-          <div className="tags">
-            {"JavaScript HTML CSS Python Tkinter Java SQL NumPy Git GitHub"
-              .split(" ")
-              .map((s) => (
-                <b key={s}>{s}</b>
-              ))}
+          <div className="groups">
+            {Object.entries(skills).map(([category, items]) => (
+              <div key={category}>
+                <h3>{category}</h3>
+                <div className="tags">
+                  {items.map((item) => (
+                    <b key={item}>{item}</b>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
         <section id="projects">
           <h2>Featured projects</h2>
           <div className="grid">
-            {projects.map(([Icon, name, description, stack, path]) => (
-              <a key={name} href={github + "/" + path}>
-                <Icon />
-                <h3>
-                  {name} <ArrowUpRight />
-                </h3>
-                <p>{description}</p>
-                <span>{stack}</span>
-              </a>
-            ))}
+            {projects.map(
+              ({ name, path, image, alt, description, stack, demo }) => (
+                <article key={path}>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="800"
+                    height="500"
+                    src={"/projects/" + image + ".webp"}
+                    alt={alt}
+                  />
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <span>{stack}</span>
+                  <div className="links">
+                    <a
+                      className="button small"
+                      aria-label={"GitHub for " + name}
+                      href={github + "/" + path}
+                    >
+                      GitHub <ArrowUpRight />
+                    </a>
+                    {demo && (
+                      <a
+                        className="button small primary"
+                        aria-label={"Live Demo for " + name}
+                        href={demo}
+                      >
+                        Live Demo <ArrowUpRight />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ),
+            )}
           </div>
         </section>
         <section id="education">
@@ -174,6 +244,17 @@ function App() {
             <br />
             SLTC · Sri Lanka
           </p>
+        </section>
+        <section id="certifications">
+          <h2>Certifications</h2>
+          <div>
+            <p>
+              <strong>Responsive Web Design</strong> · freeCodeCamp
+            </p>
+            <p>
+              <strong>Introduction to Git and GitHub</strong> · Google
+            </p>
+          </div>
         </section>
         <section id="cv">
           <h2>CV</h2>
@@ -192,7 +273,7 @@ function App() {
               <a href={github}>
                 GitHub <ArrowUpRight />
               </a>
-              　
+
               <a href="https://www.linkedin.com/in/hirusha-m">
                 LinkedIn <ArrowUpRight />
               </a>
