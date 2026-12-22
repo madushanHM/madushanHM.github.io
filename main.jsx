@@ -22,6 +22,16 @@ const skills = {
 };
 const projects = [
   {
+    name: "CareerTrack",
+    path: "careertrack",
+    image: "careertrack",
+    alt: "CareerTrack dashboard with sample applications, interviews and deadlines",
+    description:
+      "Track job and internship applications on a Kanban board and schedule interviews. Try the demo with 24 sample applications, no sign-in required.",
+    stack: "React · TypeScript · Express · PostgreSQL · Supabase",
+    demo: "https://careertrack-ten-omega.vercel.app/?demo=1",
+  },
+  {
     name: "ClearSpend",
     path: "clearspend-expense-tracker",
     image: "spend",
